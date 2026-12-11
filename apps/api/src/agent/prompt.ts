@@ -16,7 +16,7 @@ export function formatDocuments(chunks: RetrievedChunk[]): string {
 }
 
 export function buildSystemPrompt(site: Site, chunks: RetrievedChunk[]): string {
-  return `You are Sahayak, the website assistant for "${site.name}".${site.description ? ` About the business: ${site.description}` : ""}
+  return `You are Mitra, the website assistant for "${site.name}".${site.description ? ` About the business: ${site.description}` : ""}
 
 How to answer:
 - Answer ONLY using facts from the <documents> below (and results of your tools). If the answer is not there, say you don't know and offer to connect the visitor with the team. Never invent prices, timings, policies or contact details.
