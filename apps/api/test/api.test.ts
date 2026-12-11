@@ -152,6 +152,14 @@ describe("chat", () => {
     expect(leads.body.leads).toEqual([]);
   });
 
+  it("lists knowledge gaps: unanswered questions grouped by frequency", async () => {
+    await request(t.app).post("/v1/chat").set("x-site-key", publicKey).send({ message: "Do you repair laptops?", stream: false });
+    const res = await request(t.app).get("/v1/knowledge-gaps").set(auth()).expect(200);
+    expect(res.body.gaps[0]).toMatchObject({ question: "do you repair laptops?", times: 2 });
+    expect(res.body.gaps.map((g: { question: string }) => g.question)).not.toContain("how much is masala chai?");
+    await request(t.app).get("/v1/knowledge-gaps").expect(401);
+  });
+
   it("reports stats", async () => {
     const res = await request(t.app).get("/v1/stats").set(auth()).expect(200);
     expect(res.body.conversations).toBeGreaterThan(3);
