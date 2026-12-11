@@ -1,8 +1,8 @@
-# Deploying Sahayak AI
+# Deploying Mitra Assist
 
 ## Option 1: Render (free, about 5 minutes)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/sahyak-ai)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/mitra-assist)
 
 1. Click the button above and sign in to Render with GitHub.
 2. Render reads [`render.yaml`](../render.yaml) and asks for a few values:
@@ -21,7 +21,7 @@
 
 ## Option 2: Render with persistent Postgres (for real customers)
 
-1. In Render, create a **PostgreSQL** database. Render Postgres supports the `vector` extension, and Sahayak runs `create extension if not exists vector` on startup.
+1. In Render, create a **PostgreSQL** database. Render Postgres supports the `vector` extension, and Mitra runs `create extension if not exists vector` on startup.
 2. On the web service, set `DATABASE_URL` to the database's **Internal Database URL** and remove `SEED_DEMO`.
 3. Create a site with `POST /v1/sites` and the `x-admin-token` header, then import its website from the dashboard.
 
@@ -30,8 +30,8 @@ Note: Render's free Postgres expires after 30 days, so use a paid instance or an
 ## Option 3: Any Docker host
 
 ```bash
-docker build -t sahayak-ai .
-docker run -p 8787:8787 -e SEED_DEMO=true -e DEMO_SECRET_KEY=sk_demo_change_me_12345 sahayak-ai
+docker build -t mitra-assist .
+docker run -p 8787:8787 -e SEED_DEMO=true -e DEMO_SECRET_KEY=sk_demo_change_me_12345 mitra-assist
 ```
 
 Or use `docker compose up --build` for the API plus Postgres with pgvector.

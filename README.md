@@ -1,11 +1,11 @@
 <div align="center">
 
-# 💬 Sahayak AI
+# 💬 Mitra Assist
 
 **An open-source AI assistant any business can add to its website with one line of code.**
 It answers visitors in **Hindi and English** from the business's own content, cites its sources, **captures leads**, and hands off to **WhatsApp**.
 
-[![CI](https://github.com/abdulquyyum14597-code/sahyak-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulquyyum14597-code/sahyak-ai/actions/workflows/ci.yml)
+[![CI](https://github.com/abdulquyyum14597-code/mitra-assist/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulquyyum14597-code/mitra-assist/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -13,26 +13,26 @@ It answers visitors in **Hindi and English** from the business's own content, ci
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-<img src="docs/screenshots/widget-demo.png" alt="Sahayak chat widget on a demo dental clinic website: answering prices, capturing a lead and handing off to WhatsApp" width="880" />
+<img src="docs/screenshots/widget-demo.png" alt="Mitra chat widget on a demo dental clinic website: answering prices, capturing a lead and handing off to WhatsApp" width="880" />
 
 </div>
 
 <div align="center">
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/sahyak-ai)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/mitra-assist)
 
 </div>
 
 ```html
 <!-- That's the whole integration: works on WordPress, Shopify, Wix, Webflow or plain HTML -->
-<script src="https://your-sahayak.app/widget.js" data-site-key="pk_..." async></script>
+<script src="https://your-mitra.app/widget.js" data-site-key="pk_..." async></script>
 ```
 
 ## Why this exists
 
 India has millions of small businesses (clinics, coaching centres, shops, agencies) whose websites get the same questions every day: *"What are your timings?"*, *"Kitna charge hai?"*, *"Do you take insurance?"*. Most of those visitors leave without asking, because nobody replies at 11 pm. Generic chatbots either make up answers or need a developer to set them up.
 
-Sahayak is built for that gap. It answers **only from the business's own content** (and says so when it doesn't know), speaks the visitor's language, and turns conversations into **leads the owner can call back**.
+Mitra is built for that gap. It answers **only from the business's own content** (and says so when it doesn't know), speaks the visitor's language, and turns conversations into **leads the owner can call back**.
 
 ## ✨ Features
 
@@ -62,7 +62,7 @@ Sahayak is built for that gap. It answers **only from the business's own content
 ## 🚀 Quick start (no API keys, no database needed)
 
 ```bash
-git clone https://github.com/abdulquyyum14597-code/sahyak-ai.git && cd sahyak-ai
+git clone https://github.com/abdulquyyum14597-code/mitra-assist.git && cd mitra-assist
 npm install
 npm run build && npm run seed   # builds everything, seeds a demo clinic and prints your keys
 npm start                       # → http://localhost:8787
