@@ -29,6 +29,9 @@ const UrlBody = z.object({
   maxPages: z.number().int().min(1).max(50).default(15),
 });
 
+/** SQL regex for the assistant's "I don't know" replies (English and Hindi). Constant, never user input. */
+const UNANSWERED_RE = "(don''t have that information|जानकारी मेरे पास नहीं)";
+
 export function adminRouter(ctx: AppContext): Router {
   const router = Router();
   const auth = requireSecretKey(ctx.db);
@@ -151,6 +154,28 @@ export function adminRouter(ctx: AppContext): Router {
     }
   });
 
+  /** Knowledge gaps: visitor questions the assistant could not answer, most frequent first. */
+  router.get("/v1/knowledge-gaps", auth, async (req, res, next) => {
+    try {
+      const { rows } = await db.query(
+        `select lower(trim(q.content)) as question, count(*)::int as times, max(a.created_at) as "lastAskedAt"
+         from messages a
+         join conversations c on c.id = a.conversation_id
+         join lateral (
+           select content from messages
+           where conversation_id = a.conversation_id and role = 'user' and created_at <= a.created_at
+           order by created_at desc limit 1
+         ) q on true
+         where c.site_id = $1 and a.role = 'assistant' and a.content ~* '${UNANSWERED_RE}'
+         group by 1 order by times desc, "lastAskedAt" desc limit 100`,
+        [req.site!.id],
+      );
+      res.json({ gaps: rows });
+    } catch (err) {
+      next(err);
+    }
+  });
+
   router.get("/v1/stats", auth, async (req, res, next) => {
     try {
       const { rows } = await db.query(
@@ -164,7 +189,7 @@ export function adminRouter(ctx: AppContext): Router {
               where c.site_id = $1 and m.role = 'assistant') as "avgLatencyMs",
            (select count(*)::int from messages m join conversations c on c.id = m.conversation_id
               where c.site_id = $1 and m.role = 'assistant'
-              and m.content ~* '(don''t have that information|जानकारी मेरे पास नहीं)') as "unanswered"`,
+              and m.content ~* '${UNANSWERED_RE}') as "unanswered"`,
         [req.site!.id],
       );
       res.json(rows[0]);
