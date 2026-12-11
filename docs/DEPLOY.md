@@ -2,7 +2,7 @@
 
 ## Option 1: Render (free, about 5 minutes)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/alokjaiss/sahyak-ai)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/sahyak-ai)
 
 1. Click the button above and sign in to Render with GitHub.
 2. Render reads [`render.yaml`](../render.yaml) and asks for a few values:
