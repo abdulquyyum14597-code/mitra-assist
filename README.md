@@ -5,7 +5,7 @@
 **An open-source AI assistant any business can add to its website with one line of code.**
 It answers visitors in **Hindi and English** from the business's own content, cites its sources, **captures leads**, and hands off to **WhatsApp**.
 
-[![CI](https://github.com/alokjaiss/sahyak-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/alokjaiss/sahyak-ai/actions/workflows/ci.yml)
+[![CI](https://github.com/abdulquyyum14597-code/sahyak-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulquyyum14597-code/sahyak-ai/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
@@ -19,7 +19,7 @@ It answers visitors in **Hindi and English** from the business's own content, ci
 
 <div align="center">
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/alokjaiss/sahyak-ai)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/abdulquyyum14597-code/sahyak-ai)
 
 </div>
 
@@ -28,11 +28,11 @@ It answers visitors in **Hindi and English** from the business's own content, ci
 <script src="https://your-sahayak.app/widget.js" data-site-key="pk_..." async></script>
 ```
 
-## Why I built this
+## Why this exists
 
 India has millions of small businesses (clinics, coaching centres, shops, agencies) whose websites get the same questions every day: *"What are your timings?"*, *"Kitna charge hai?"*, *"Do you take insurance?"*. Most of those visitors leave without asking, because nobody replies at 11 pm. Generic chatbots either make up answers or need a developer to set them up.
 
-Sahayak is built for that gap. It answers **only from the business's own content** (and says so when it doesn't know), speaks the visitor's language, and turns conversations into **leads the owner can call back**. I run a web agency ([PixelWeb Tech](https://pixelwebtech.netlify.app)) and built this for exactly these clients.
+Sahayak is built for that gap. It answers **only from the business's own content** (and says so when it doesn't know), speaks the visitor's language, and turns conversations into **leads the owner can call back**.
 
 ## ✨ Features
 
@@ -48,7 +48,8 @@ Sahayak is built for that gap. It answers **only from the business's own content
 | 📊 **Owner dashboard** | Stats, knowledge base, a playground that shows retrieval and tool traces, leads with CSV export, and conversation transcripts. |
 | 🪶 **Tiny widget** | **3.8 kB gzipped**, zero dependencies, Shadow DOM so the host site's CSS can't break it (or vice versa). |
 | 🔒 **Secure by default** | Hashed secret keys, publishable keys with origin allow-lists, rate limiting, SSRF protection, prompt-injection fencing, XSS-safe rendering. |
-| ✅ **Tested and evaluated** | 52 tests run on both embedded PGlite and real Postgres, plus a RAG eval suite that gates CI. |
+| 🕳️ **Knowledge gaps** | Every question the assistant couldn't answer is grouped and ranked by how often it's asked, so the owner knows exactly what to add next. One click pre-fills the answer form. |
+| ✅ **Tested and evaluated** | 53 tests run on both embedded PGlite and real Postgres, plus a RAG eval suite that gates CI. |
 
 ## 📸 Screenshots
 
@@ -61,7 +62,7 @@ Sahayak is built for that gap. It answers **only from the business's own content
 ## 🚀 Quick start (no API keys, no database needed)
 
 ```bash
-git clone https://github.com/alokjaiss/sahyak-ai.git && cd sahyak-ai
+git clone https://github.com/abdulquyyum14597-code/sahyak-ai.git && cd sahyak-ai
 npm install
 npm run build && npm run seed   # builds everything, seeds a demo clinic and prints your keys
 npm start                       # → http://localhost:8787
@@ -167,6 +168,7 @@ The tests cover streaming order, tool calling, lead capture, conversation memory
 | `GET` / `DELETE` | `/v1/knowledge[/:id]` | `sk_` | List / remove documents |
 | `POST` | `/v1/chat` | `pk_` | Chat. SSE stream by default, or JSON with `"stream": false` |
 | `GET` | `/v1/leads`, `/v1/conversations[/:id]`, `/v1/stats` | `sk_` | Owner data |
+| `GET` | `/v1/knowledge-gaps` | `sk_` | Unanswered visitor questions, grouped and ranked by frequency |
 
 ```bash
 curl -N localhost:8787/v1/chat -H "x-site-key: pk_..." -H "content-type: application/json" \
@@ -206,6 +208,8 @@ evals           Eval dataset and latest results
 
 ---
 
-Built by **[Alok Jaiswal](https://github.com/alokjaiss)**, a full-stack developer in Gurugram · [LinkedIn](https://www.linkedin.com/in/alokjais/) · Open to full-stack and AI engineering roles.
+Maintained by **[Abdul Qayyum](https://github.com/abdulquyyum14597-code)**.
+
+**Credits:** based on [Sahayak AI](https://github.com/alokjaiss/sahyak-ai) by [Alok Jaiswal](https://github.com/alokjaiss), used with permission under the MIT license. See [CREDITS.md](CREDITS.md).
 
 <sub>“Muskaan Dental Care” is a fictional business created for the demo. MIT licensed.</sub>
