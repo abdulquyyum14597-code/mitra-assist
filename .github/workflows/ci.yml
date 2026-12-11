@@ -58,6 +58,6 @@ jobs:
         with:
           context: .
           push: false
-          tags: sahayak-ai:ci
+          tags: mitra-assist:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
