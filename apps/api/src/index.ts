@@ -25,7 +25,7 @@ const app = createApp({ config, db, embedder, model, logger });
 const server = app.listen(config.PORT, () => {
   logger.info(
     { port: config.PORT, db: db.kind, model: model.name, embedder: embedder.name },
-    `Sahayak AI running: dashboard ${config.publicUrl} · demo ${config.publicUrl}/demo`,
+    `Mitra Assist running: dashboard ${config.publicUrl} · demo ${config.publicUrl}/demo`,
   );
 });
 

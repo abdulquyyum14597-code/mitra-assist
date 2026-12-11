@@ -49,7 +49,7 @@ export async function fetchPage(rawUrl: string, { allowPrivate = false } = {}): 
     const res = await fetch(url, {
       redirect: "manual",
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { "user-agent": "SahayakBot/0.1 (+https://github.com/abdulquyyum14597-code/sahyak-ai)" },
+      headers: { "user-agent": "MitraBot/0.1 (+https://github.com/abdulquyyum14597-code/mitra-assist)" },
     });
     if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
       url = new URL(res.headers.get("location")!, url);
