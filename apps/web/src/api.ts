@@ -25,6 +25,12 @@ export interface Lead {
   createdAt: string;
 }
 
+export interface KnowledgeGap {
+  question: string;
+  times: number;
+  lastAskedAt: string;
+}
+
 export interface Stats {
   conversations: number;
   leads: number;
@@ -78,6 +84,7 @@ export function createClient(secretKey: string) {
       call<{ results: { title: string; chunks: number; skipped: boolean }[] }>("/v1/knowledge/url", { method: "POST", body: JSON.stringify({ url, crawl }) }),
     deleteDoc: (id: string) => call(`/v1/knowledge/${id}`, { method: "DELETE" }),
     leads: () => call<{ leads: Lead[] }>("/v1/leads"),
+    knowledgeGaps: () => call<{ gaps: KnowledgeGap[] }>("/v1/knowledge-gaps"),
     conversations: () => call<{ conversations: Conversation[] }>("/v1/conversations"),
     conversation: (id: string) => call<{ messages: { role: string; content: string; createdAt: string }[] }>(`/v1/conversations/${id}`),
   };

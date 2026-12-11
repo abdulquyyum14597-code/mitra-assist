@@ -4,6 +4,7 @@ import { fmtDate, useLoad } from "../useLoad";
 
 export function Knowledge({ client }: PageProps) {
   const { data, error, reload } = useLoad(() => client.documents(), [client]);
+  const gaps = useLoad(() => client.knowledgeGaps(), [client]);
   const [mode, setMode] = useState<"url" | "text">("url");
   const [url, setUrl] = useState("");
   const [crawl, setCrawl] = useState(true);
@@ -28,7 +29,7 @@ export function Knowledge({ client }: PageProps) {
         setTitle("");
         setContent("");
       }
-      await reload();
+      await Promise.all([reload(), gaps.reload()]);
     } catch (err) {
       setMessage({ ok: false, text: (err as Error).message });
     } finally {
@@ -135,6 +136,53 @@ export function Knowledge({ client }: PageProps) {
           </tbody>
         </table>
       </div>
+
+      {!!gaps.data?.gaps.length && (
+        <>
+          <header className="page-head">
+            <div>
+              <h2>Knowledge gaps</h2>
+              <p className="muted">Questions visitors asked that the assistant could not answer. Add the answer and it will know next time.</p>
+            </div>
+          </header>
+          <div className="card table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th>Asked</th>
+                  <th>Last asked</th>
+                  <th />
+                </tr>
+              </thead>
+              <tbody>
+                {gaps.data.gaps.map((g) => (
+                  <tr key={g.question}>
+                    <td>
+                      <b>{g.question}</b>
+                    </td>
+                    <td>{g.times}×</td>
+                    <td className="muted nowrap">{fmtDate(g.lastAskedAt)}</td>
+                    <td>
+                      <button
+                        className="ghost"
+                        onClick={() => {
+                          setMode("text");
+                          setTitle(g.question);
+                          setContent("");
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
+                      >
+                        Answer it
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </>
   );
 }
