@@ -92,7 +92,7 @@ export function App() {
     <div className="shell">
       <aside>
         <div className="brand">
-          💬 <span>Sahayak AI</span>
+          💬 <span>Mitra Assist</span>
         </div>
         <div className="site-name" title={site.name}>
           {site.name}
@@ -146,7 +146,7 @@ function Login({ error, onLogin, onCreated }: { error: string; onLogin: (k: stri
   return (
     <div className="login">
       <div className="card login-card">
-        <h1>💬 Sahayak AI</h1>
+        <h1>💬 Mitra Assist</h1>
         <p className="muted">An AI assistant for your website that answers in Hindi and English, captures leads, and hands off to WhatsApp.</p>
         <div className="segmented">
           <button className={mode === "login" ? "active" : ""} onClick={() => setMode("login")}>

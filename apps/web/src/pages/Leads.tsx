@@ -15,7 +15,7 @@ export function Leads({ client }: PageProps) {
     const url = URL.createObjectURL(new Blob([toCsv(leads)], { type: "text/csv" }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "sahayak-leads.csv";
+    a.download = "mitra-leads.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
