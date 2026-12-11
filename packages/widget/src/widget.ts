@@ -1,5 +1,5 @@
 /**
- * Sahayak embeddable chat widget.
+ * Mitra Assist embeddable chat widget.
  *   <script src="https://your-api/widget.js" data-site-key="pk_..." async></script>
  * Optional attributes: data-color="#4f46e5" data-title="Ask us" data-greeting="Hi! ..." data-position="left"
  *
@@ -74,7 +74,7 @@ function renderRich(target: HTMLElement, text: string, sources: Source[]) {
 
 function mount() {
   if (!siteKey) {
-    console.warn("[Sahayak] Missing data-site-key on the widget script tag.");
+    console.warn("[Mitra] Missing data-site-key on the widget script tag.");
     return;
   }
   const host = h("div", { id: "sahayak-widget" });
@@ -93,7 +93,7 @@ function mount() {
     log,
     chips,
     h("form", { class: "composer" }, input, send),
-    h("footer", {}, "Powered by ", h("a", { href: "https://github.com/abdulquyyum14597-code/sahyak-ai", target: "_blank", rel: "noopener" }, "Sahayak AI")),
+    h("footer", {}, "Powered by ", h("a", { href: "https://github.com/abdulquyyum14597-code/mitra-assist", target: "_blank", rel: "noopener" }, "Mitra Assist")),
   );
   root.append(launcher, panel);
   document.body.append(host);
